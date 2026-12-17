@@ -29,11 +29,12 @@ jobs:
         run: date -u +%Y-%m-%dT%H:%M:%SZ > .github/keepalive
       - name: Commit (só se mudou)
         run: |
-          if git diff --quiet -- .github/keepalive; then
+          # git add antes: na primeira execução o arquivo ainda não é versionado e "git diff" não o enxerga.
+          git add .github/keepalive
+          if git diff --cached --quiet -- .github/keepalive; then
             echo "sem mudança"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/keepalive
           git commit -m "chore: keepalive mensal [skip ci]"
           git push origin HEAD:main
