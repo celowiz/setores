@@ -2,6 +2,10 @@ name: Dados + Pages
 on:
   push:
     branches: [main]
+    # O keepalive mensal só atualiza .github/keepalive: não precisa refazer dados nem deploy.
+    paths-ignore:
+      - '.github/keepalive'
+      - '.github/workflows/keepalive.yml'
   # PR: roda lint, testes, dados e montagem do site para validar; só publica na main.
   pull_request:
   workflow_dispatch:
